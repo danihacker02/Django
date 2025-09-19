@@ -1,0 +1,19 @@
+{% extends "polls/base.html" %}
+
+{% block title %}Encuestas disponibles{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Encuestas disponibles</h1>
+
+{% if latest_questions %}
+    <div class="list-group">
+        {% for question in latest_questions %}
+            <a href="{% url 'polls:detail' question.id %}" class="list-group-item list-group-item-action">
+                {{ question.question_text }}
+            </a>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-warning">No hay encuestas disponibles.</div>
+{% endif %}
+{% endblock %}

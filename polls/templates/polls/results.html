@@ -1,0 +1,22 @@
+{% extends "polls/base.html" %}
+
+{% block title %}Resultados{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">{{ question.question_text }}</h2>
+
+{% for choice in question.choice_set.all %}
+  <div class="mb-3">
+    <strong>{{ choice.choice_text }}</strong>
+    <div class="progress">
+      <div class="progress-bar bg-success" role="progressbar"
+           style="width: {% if question.choice_set.all.count > 0 %}{{ choice.votes|floatformat:0 }}{% else %}0{% endif %}%"
+           aria-valuenow="{{ choice.votes }}" aria-valuemin="0" aria-valuemax="100">
+        {{ choice.votes }} votos
+      </div>
+    </div>
+  </div>
+{% endfor %}
+
+<a href="{% url 'polls:index' %}" class="btn btn-secondary mt-3">⬅ Volver a encuestas</a>
+{% endblock %}
